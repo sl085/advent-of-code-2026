@@ -2,10 +2,21 @@
 [Advent of Code 2026]
 
 Day 1: Dusty Shed
-
+ 
+ Take an input of integer IDs and returns the three most common IDs.
+ Those three IDs are then multiplied to get code.
 """
-file_source = "./input/day1_input"
+FILE_SOURCE = "./input/day1_input"
 
-def getSortedIDs(filepath = file_source):
-    with open(file = file_source, mode="r", encoding="utc-8") as file:
-        pass
+def getSortedIDs(filepath = FILE_SOURCE):
+    ids = []
+
+    with open(file = filepath, mode="r", encoding="utc-8") as file:
+        for line in file:
+            line.strip()
+            id = int(line)
+
+            ids.append(id)
+
+        
+

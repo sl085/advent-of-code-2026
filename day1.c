@@ -150,6 +150,8 @@ int main(void) {
 
     int *IDarr = createIDArary(input, &num_count);
     int a, b, c;
+    
+    fclose(PATH);
 
     printf("Choose an option:\n 1. Most Common\n 2. Least Common\nOption: ");
     scanf("%d", &option);
