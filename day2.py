@@ -23,7 +23,6 @@ LUT = {
         "v" : (("r", 1), ("o", 2), ("y", 3), ("g", 4), ("b", 5), ("v", 6)),
       }
 
-"rrvvbbggyyoo"
 def getDistance(at: str, to: str):
 
     distMap = LUT[at]
@@ -51,22 +50,62 @@ def getDistanceTravelled():
 
     print(f"Distance travelled: {distance}")
 
-def sortProgram():
-    progTokens = list()
+def precedence(token: str):
+    if token == "r":
+        return 6
+    elif token == "v":
+        return 5
+    elif token == "b":
+        return 4
+    elif token == "g":
+        return 3
+    elif token == "y":
+        return 2
+    elif token == "o":
+        return 1
 
+def sortProgram():
+
+    progTokens = list()
     sortedTokens = list()
 
+    with open(file=FILE_SOURCE, mode="r", encoding="utf-8") as file:
+        program = file.readline().strip()
 
+        for waypoint in program:
+            progTokens.append(waypoint)
+        
+        sortedTokens = sorted(progTokens, key=precedence, reverse=True)
 
-    
+    file.close()
+    return sortedTokens
+
+def getFartestLength(waypointList: list):
+    distance = 0
+
+    curr_waypoint = "r"
+
+    for waypoint in waypointList:
+        distance += getDistance(curr_waypoint, waypoint)
+        curr_waypoint = waypoint
+
+    print(f"Distance Travelled: {distance}\n")
+
 
 def main():
 
-    # get the distance for unoptimized program
-    getDistanceTravelled()
+    option = int(input("Choose an option:\n 1. Given Program\n 2. Sorted\nOption: "))
 
-    # get fartest distance to travel
-
+    match option:
+        case 1:
+            # get the distance for unoptimized program
+            getDistanceTravelled()
+        case 2:
+            # get fartest distance to travel
+            waypoints = sortProgram()
+            getFartestLength(waypoints)
+        case _:
+            pass
 
 if __name__ == "__main__":
     main()
